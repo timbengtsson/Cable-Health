@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethernet Health: is your cable OK?</title>
+<meta name="description" content="A Windows app that checks your network cable in about 30 seconds and tells you what to do next.">
+<meta property="og:title" content="Is your cable OK?">
+<meta property="og:description" content="A Windows app that checks your network cable in about 30 seconds and tells you what to do next.">
+<meta name="theme-color" content="#a5dfb8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='26' fill='%2317201c'/%3E%3Cpath d='M14 27l8 8 16-18' fill='none' stroke='%23a5dfb8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="field" data-state="none">
+  <div class="wrap bar">
+    <b>Ethernet Health</b>
+    <div class="switch" role="group" aria-label="Language / Språk">
+      <button lang="en" data-language="en" aria-pressed="true">English</button>
+      <button lang="sv" data-language="sv" aria-pressed="false">Svenska</button>
+    </div>
+  </div>
+
+  <div class="wrap hero">
+    <h1 data-t="title">Is your cable OK?</h1>
+    <div class="pitch">
+      <p data-t="pitch">Slow or shaky internet? Ethernet Health checks your network cable in about 30 seconds and tells you what to do next.</p>
+      <a class="button" href="https://github.com/timbengtsson/Cable-Health/releases/latest/download/Ethernet-Health-portable.exe" data-t="download">Download for Windows</a>
+      <p class="fine" data-t="fine">Windows 10 or 11, 64-bit. About 110 MB, nothing to install.</p>
+    </div>
+  </div>
+
+  <svg class="cable" id="cable" role="img" aria-label="A network cable with four twisted wire pairs, between a computer and a router"></svg>
+
+  <div class="wrap demo">
+    <div id="answer">
+      <p class="verdict"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path id="mark" d="M15 26h22"/></svg><span id="verdict">Healthy cable</span></p>
+      <p id="say">Running at 1 Gbit/s with no errors. Nothing to do.</p>
+    </div>
+    <div class="tryout">
+      <p id="try-label" data-t="try">Try it on this example cable</p>
+      <div class="switch" role="group" aria-labelledby="try-label">
+        <button data-cable="healthy" data-t="good" aria-pressed="true">Good cable</button>
+        <button data-cable="possible" data-t="damaged" aria-pressed="false">Damaged wire</button>
+        <button data-cable="none" data-t="unplugged" aria-pressed="false">Unplugged</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2 data-t="safeTitle">Safe to run at any time</h2>
+    <div class="columns">
+      <div><h3 data-t="safe1">You stay connected</h3><p data-t="safe1Say">The check reads the link speed, sends a little test traffic to your router and counts errors.</p></div>
+      <div><h3 data-t="safe2">Nothing changes</h3><p data-t="safe2Say">It leaves your settings alone and does not need administrator rights.</p></div>
+      <div><h3 data-t="safe3">Your addresses stay private</h3><p data-t="safe3Say">Copied results leave out IP and MAC addresses, so you can share them when you ask for help.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="sureTitle">Want to be sure? Compare two cables</h2>
+    <p class="lead" data-t="sureLead">One check can only suspect a cable. Swap in one you know is good, and the app can tell a bad cable from a loose plug or a bad port. It takes 2 to 3 minutes.</p>
+    <ol class="columns">
+      <li><h3 data-t="step1">Check your cable</h3><p data-t="step1Say">The app finds something that looks wrong.</p></li>
+      <li><h3 data-t="step2">Swap in a good one</h3><p data-t="step2Say">If the problem stays, it is probably not the cable.</p></li>
+      <li><h3 data-t="step3">Put yours back</h3><p data-t="step3Say">If the problem comes back, your cable is at fault.</p></li>
+    </ol>
+  </section>
+
+  <section id="download">
+    <h2 data-t="getTitle">Download</h2>
+    <div class="files">
+      <div>
+        <div><h3 data-t="portable">Portable app</h3><p data-t="portableSay">One file. Open it and it runs. Delete it when you are done.</p></div>
+        <a class="button" href="https://github.com/timbengtsson/Cable-Health/releases/latest/download/Ethernet-Health-portable.exe" data-t="getPortable">Download portable app</a>
+      </div>
+    </div>
+    <div class="note">
+      <h3 data-t="warnTitle">Windows will warn you the first time</h3>
+      <p data-t="warnSay">The app is not code-signed yet, so Windows shows “Windows protected your PC”. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="limitsTitle">What it can’t tell you</h2>
+    <ul class="limits">
+      <li data-t="limit1">Which wire is broken, or where. Windows has no documented way to ask a network card for that.</li>
+      <li data-t="limit2">That an error came from the cable for certain. Windows only gives one total for all receive errors.</li>
+      <li data-t="limit3">Whether a cable meets a standard such as Cat 6. That takes a certification tester.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://github.com/timbengtsson/Cable-Health/releases" data-t="versions">All versions</a>
+  <a href="https://github.com/timbengtsson/Cable-Health/issues" data-t="report">Report a problem</a>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>

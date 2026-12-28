@@ -1,0 +1,28 @@
+# The app is larger than git allows for one file, so it arrives in parts on a temporary branch.
+# This joins the parts, verifies the checksum, publishes a release and removes the branch.
+name: Release
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Join and verify
+        working-directory: upload
+        run: |
+          cat part-* > Ethernet-Health-portable.exe
+          sha256sum -c SHA256SUMS
+      - name: Publish
+        working-directory: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          gh release create "v$version" Ethernet-Health-portable.exe SHA256SUMS \
+            --target main --title "Ethernet Health $version" --notes-file NOTES.md
+          git push origin --delete upload
